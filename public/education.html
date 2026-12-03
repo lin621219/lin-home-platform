@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教育應用教材提示詞｜LIN HOME 分享平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./compass.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./api-config.js"></script>
+  <style>
+    body { background: var(--ivory); color: var(--navy); }
+    .sub-hero { padding: 48px 0 36px; border-bottom: 1px solid var(--line); background: var(--alabaster); }
+    .sub-hero-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .sub-hero-title { font-family: 'Noto Serif TC', serif; font-size: clamp(26px, 3.2vw, 36px); font-weight: 600; letter-spacing: 0.05em; margin: 8px 0 10px; }
+    .sub-hero-desc { font-size: 14.5px; color: var(--muted); max-width: 660px; }
+    .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 28px 0 24px; }
+    .skill-cat { font-size: 12px; font-weight: 600; color: var(--bronze-dark); background: var(--bronze-soft); padding: 3px 10px; border-radius: 999px; }
+    .hub-media-wrap { position: relative; aspect-ratio: 16 / 10; background: #eae5da; overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .hub-media-wrap img, .hub-media-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hub-media-text { flex-direction: column; padding: 24px; text-align: center; background: linear-gradient(135deg, #f3efe6 0%, #e7dfd0 100%); }
+    .hub-media-placeholder-cat { font-size: 11.5px; letter-spacing: 0.14em; color: var(--bronze-dark); margin-bottom: 6px; font-weight: 600; }
+    .hub-media-placeholder-title { font-family: 'Noto Serif TC', serif; font-size: 19px; font-weight: 600; color: var(--navy); }
+    .media-badge { position: absolute; top: 10px; left: 10px; background: rgba(29, 41, 57, 0.78); color: #fff; font-size: 11.5px; padding: 3px 10px; border-radius: 999px; }
+  </style>
+</head>
+<body data-section="education">
+  <header class="compass-header">
+    <div class="wrap compass-header-inner">
+      <a href="./index.html" class="compass-logo">
+        <span class="compass-logo-mark">✦</span>
+        <div>
+          <div class="compass-logo-title">LIN HOME</div>
+          <div class="compass-logo-sub">教育應用教材提示詞</div>
+        </div>
+      </a>
+      <nav class="compass-nav">
+        <a href="./index.html">首頁</a>
+        <a href="./photo-prompts.html">AI照片風格提示詞庫</a>
+        <a href="./skills.html">AI SKILL 技能分享區</a>
+        <a href="./education.html" class="active">教育應用教材提示詞</a>
+        <a href="./other.html">其他應用類別分享</a>
+        <a href="./admin.html">系統管理區</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="sub-hero">
+    <div class="wrap sub-hero-inner">
+      <div>
+        <div class="section-label">03 / EDUCATION PROMPTS · IMAGE &amp; VIDEO</div>
+        <h1 class="sub-hero-title">教育應用教材提示詞</h1>
+        <p class="sub-hero-desc">分享教案設計、概念圖解、互動評量與教學示範。支援上傳範例圖片或教學影片，並提供一鍵複製提示詞功能。</p>
+      </div>
+      <button class="btn-compass" id="openHubAddBtn" style="cursor:pointer;">＋ 新增教材提示詞</button>
+    </div>
+  </section>
+
+  <main class="wrap" style="padding-bottom:64px;">
+    <div class="toolbar">
+      <div class="search-wrap" style="max-width:400px;">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="search" id="hubSearch" class="search-input" placeholder="搜尋教材主題、學科、關鍵字..." />
+      </div>
+      <div id="hubCatPills" class="category-pills"></div>
+    </div>
+
+    <div class="prompt-grid" id="hubGrid">
+      <div class="loading-state" style="grid-column:1/-1;">正在載入教育應用教材提示詞...</div>
+    </div>
+  </main>
+
+  <!-- Add Modal -->
+  <div class="modal-backdrop" id="hubAddModal" aria-hidden="true">
+    <div class="modal modal-form" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="hubAddModal" aria-label="關閉">✕</button>
+      <h2 class="modal-title serif">新增教育應用教材提示詞</h2>
+      <p class="modal-subtitle">可選擇上傳範例圖片或示範影片（MP4 / WebM / MOV），並附上完整提示詞供老師與學生複製使用。</p>
+      <form id="hubForm" class="styled-form">
+        <div class="form-group">
+          <label>範例圖片或教學影片（選填）</label>
+          <div class="upload-dropzone" id="hubDropzone">
+            <input type="file" id="hubMediaInput" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm,video/quicktime,video/ogg" hidden />
+            <div id="hubMediaPlaceholder">
+              <div class="upload-icon">🖼️ / 🎬</div>
+              <div class="upload-text">點擊選擇圖片或影片，或拖曳檔案到此處</div>
+              <div class="upload-hint">支援 PNG/JPG/WebP（上限 20MB）或 MP4/WebM/MOV 影片（上限 55MB）</div>
+            </div>
+            <div id="hubMediaPreview" class="upload-preview hidden"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hubTitle">教材標題 <span class="req">*</span></label>
+            <input type="text" id="hubTitle" required placeholder="例如：國中理化概念動畫解說提示詞" maxlength="60" />
+          </div>
+          <div class="form-group">
+            <label for="hubCategory">教學分類</label>
+            <select id="hubCategory">
+              <option value="課堂簡報與圖解">課堂簡報與圖解</option>
+              <option value="評量與學習單">評量與學習單</option>
+              <option value="素養教案設計">素養教案設計</option>
+              <option value="探究與實作">探究與實作</option>
+              <option value="語文與跨領域">語文與跨領域</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="hubSummary">簡短說明</label>
+          <input type="text" id="hubSummary" placeholder="用一句話介紹適用年級或教學效果" maxlength="120" />
+        </div>
+
+        <div class="form-group">
+          <label for="hubPrompt">完整提示詞內容 <span class="req">*</span></label>
+          <textarea id="hubPrompt" rows="5" required placeholder="貼上完整的教學應用提示詞..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hubAuthor">分享者名稱</label>
+            <input type="text" id="hubAuthor" placeholder="例如：王老師" maxlength="30" />
+          </div>
+          <div class="form-group">
+            <label for="hubTags">標籤（逗號分隔）</label>
+            <input type="text" id="hubTags" placeholder="例如：教案, 國中自然, 簡報" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="hubTips">教學使用小技巧</label>
+          <input type="text" id="hubTips" placeholder="例如：可依班級程度調整提問難度" />
+        </div>
+
+        <div class="form-error hidden" id="hubError"></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" data-close="hubAddModal">取消</button>
+          <button type="submit" class="btn btn-primary" id="hubSubmitBtn">儲存並發布</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="hubDetailModal" aria-hidden="true">
+    <div class="modal modal-form" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="hubDetailModal" aria-label="關閉">✕</button>
+      <div id="hubDetailBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="./hub.js"></script>
+</body>
+</html>

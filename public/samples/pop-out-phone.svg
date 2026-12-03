@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="480" cy="110" r="140" fill="#6366f1" opacity="0.22"/>
+  <circle cx="110" cy="490" r="160" fill="#ec4899" opacity="0.18"/>
+  <!-- Tilted Phone Frame -->
+  <g transform="translate(300 320) rotate(-10)">
+    <rect x="-125" y="-205" width="250" height="410" rx="34" fill="#0f172a" stroke="#94a3b8" stroke-width="5"/>
+    <rect x="-112" y="-190" width="224" height="380" rx="24" fill="url(#screen)"/>
+    <rect x="-42" y="-178" width="84" height="14" rx="7" fill="#0f172a"/>
+    <!-- Social UI bar -->
+    <rect x="-95" y="130" width="190" height="42" rx="12" fill="rgba(255,255,255,0.88)"/>
+    <circle cx="-72" cy="151" r="10" fill="#f43f5e"/>
+    <rect x="-52" y="145" width="90" height="11" rx="5" fill="#cbd5e1"/>
+  </g>
+  <!-- 3D Pop-Out Silhouette & Sparkles -->
+  <g transform="translate(305 265)">
+    <circle cx="0" cy="-78" r="38" fill="#fef3c7"/>
+    <path d="M-48 45 C-45 -22, 45 -22, 48 45 L68 125 L16 125 L0 68 L-28 135 L-72 120 Z" fill="#f97316"/>
+    <path d="M-36 -85 C-28 -122, 32 -122, 38 -80 C20 -95, -18 -95, -36 -85 Z" fill="#1e293b"/>
+    <polygon points="95,-110 103,-88 125,-80 103,-72 95,-50 87,-72 65,-80 87,-88" fill="#fde047"/>
+    <polygon points="-115,-40 -109,-25 -94,-19 -109,-13 -115,2 -121,-13 -136,-19 -121,-25" fill="#f472b6"/>
+    <circle cx="120" cy="40" r="8" fill="#38bdf8"/>
+    <circle cx="-110" cy="70" r="6" fill="#fde047"/>
+  </g>
+  <rect x="42" y="505" width="516" height="58" rx="18" fill="rgba(15,23,42,0.72)"/>
+  <text x="300" y="542" text-anchor="middle" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="24" font-weight="700">3D 衝出手機螢幕視覺風</text>
+</svg>

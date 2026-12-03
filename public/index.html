@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIN HOME 分享平台｜AI 提示詞、技能與教育應用指南針</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./compass.css" />
+  <script src="./api-config.js"></script>
+</head>
+<body>
+  <!-- Scroll Progress Line -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Header -->
+  <header class="compass-header" id="siteHeader">
+    <div class="wrap compass-header-inner">
+      <a href="./index.html" class="compass-logo">
+        <span class="compass-logo-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polygon points="12,5 14.2,11.2 12,19 9.8,11.2" fill="currentColor" stroke="none"></polygon>
+          </svg>
+        </span>
+        <div>
+          <div class="compass-logo-title">LIN HOME</div>
+          <div class="compass-logo-sub">AI 創作與教學分享平台</div>
+        </div>
+      </a>
+
+      <nav class="compass-nav" aria-label="主導覽列">
+        <a href="./photo-prompts.html">AI照片風格提示詞庫</a>
+        <a href="./skills.html">AI SKILL 技能分享區</a>
+        <a href="./education.html">教育應用教材提示詞</a>
+        <a href="./other.html">其他應用類別分享</a>
+        <a href="./admin.html">系統管理區</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- STAGE 01: Cielia Compass Layered Parallax Storybook Hero -->
+  <section class="compass-stage" id="top">
+    <!-- Drifting Clouds & Birds -->
+    <div class="sky-clouds" aria-hidden="true">
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+      <svg class="bird-flock" viewBox="0 0 120 48" fill="none">
+        <path d="M8 28 Q16 18 24 26 Q32 18 40 28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M56 16 Q62 9 68 15 Q74 9 80 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M88 32 Q93 26 98 31 Q103 26 108 32" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <!-- Main Stage Content -->
+    <div class="wrap stage-content-grid">
+      <div class="reveal is-visible">
+        <div class="stage-eyebrow">✦ LIN HOME COMPASS · AI 創作指南針</div>
+        <h1 class="stage-title">
+          推開一扇靈感之門，<br />
+          展開你的 AI 創作旅程。
+        </h1>
+        <p class="stage-desc">
+          歡迎來到 <strong>LIN HOME 分享平台</strong>。如同一座安靜而明亮的創作沙龍，這裡收納了百款 AI 照片風格提示詞、可一鍵下載 ZIP 的 AI SKILL 技能套件、教育應用教材與多元影音靈感，陪你輕鬆找到創作方向。
+        </p>
+        <div class="stage-actions">
+          <a href="#simulator" class="btn-compass">✦ 體驗動態風格模擬 ↓</a>
+          <a href="#directory" class="btn-compass btn-compass-soft">探索五大主題專區 →</a>
+        </div>
+      </div>
+
+      <!-- Arched Portal Doorway + Floating Kompas + Polaroids -->
+      <div class="portal-door-stage" id="heroStage">
+        <!-- Floating Compass Emblem (kompasFloat) -->
+        <svg class="kompas-badge-float" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="#fffdfd" fill-opacity="0.9" stroke="#2f7ea3" stroke-width="1.5" />
+          <circle cx="50" cy="50" r="38" stroke="#b4d0d9" stroke-width="1" stroke-dasharray="3 4" />
+          <polygon points="50,14 57,48 50,54 43,48" fill="#efbaa6" />
+          <polygon points="50,86 57,52 50,46 43,52" fill="#2f7ea3" />
+          <circle cx="50" cy="50" r="4.5" fill="#fffdfd" stroke="#21323a" stroke-width="1.5" />
+        </svg>
+
+        <!-- Satellite Polaroid Photos -->
+        <div class="satellite-polaroid sat-left">
+          <img src="./samples/y2k-purikura.jpg" alt="Y2K四格大頭貼" />
+        </div>
+        <div class="satellite-polaroid sat-right">
+          <img src="./samples/jp-watercolor.jpg" alt="日系水彩速寫" />
+        </div>
+
+        <!-- Arched Doorway with Crossfading AI Artwork -->
+        <div class="arched-door-frame" id="heroDoor">
+          <div class="arched-door-inner">
+            <img src="./samples/clay-chibi.jpg" alt="3D 黏土 Q 版盲盒公仔" class="active" data-label="3D 黏土 Q 版盲盒公仔" />
+            <img src="./samples/doodle-shadow.jpg" alt="寫實塗鴉分身影子" data-label="寫實塗鴉分身影子" />
+            <img src="./samples/face-on-glass.jpg" alt="人物臉貼玻璃互動桌布" data-label="人物臉貼玻璃互動桌布" />
+            <img src="./samples/heart-hair.jpg" alt="愛心形狀頭髮夢幻寫真" data-label="愛心形狀頭髮夢幻寫真" />
+            <img src="./samples/terrarium-mini.jpg" alt="微縮玻璃生態瓶公仔" data-label="微縮玻璃生態瓶公仔" />
+            <div class="door-caption">
+              <span><span class="door-dot"></span><span id="heroSlideLabel">3D 黏土 Q 版盲盒公仔</span></span>
+              <span style="opacity:0.75;font-size:11px;">PREVIEW</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-Layer Parallax Hills & Meadow (Cielia mtn-a/b/c + sogen inspired) -->
+    <div class="stage-landscape" aria-hidden="true">
+      <svg class="hill-layer" id="hillFar" viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <path d="M0,140 C260,40 520,170 820,90 C1080,22 1280,110 1440,75 L1440,220 L0,220 Z" fill="#c7dce2" opacity="0.85" />
+      </svg>
+      <svg class="hill-layer" id="hillMid" viewBox="0 0 1440 190" preserveAspectRatio="none">
+        <path d="M0,120 C320,175 610,45 960,115 C1180,160 1320,85 1440,105 L1440,190 L0,190 Z" fill="#d9e5df" opacity="0.92" />
+      </svg>
+      <svg class="hill-layer" id="hillNear" viewBox="0 0 1440 140" preserveAspectRatio="none">
+        <path d="M0,82 C280,20 560,115 920,62 C1160,26 1320,76 1440,56 L1440,140 L0,140 Z" fill="#ece4da" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- Drifting Visual Gallery Marquee -->
+  <section class="marquee-band" aria-label="精選風格藝廊預覽">
+    <div class="marquee-track">
+      <a href="./photo-prompts.html" class="marquee-item">
+        <img src="./samples/clay-chibi.jpg" alt="3D黏土公仔" />
+        <div class="marquee-item-meta"><span class="marquee-item-title">3D 黏土盲盒公仔</span><span class="marquee-item-tag">Q版公仔</span></div>
+      </a>
+      <a href="./photo-prompts.html" class="marquee-item">
+        <img src="./samples/y2k-purikura.jpg" alt="Y2K四格大頭貼" />
+        <div class="marquee-item-meta"><span class="marquee-item-title">Y2K 四格大頭貼</span><span class="marquee-item-tag">手機桌布</span></div>
+      </a>
+      <a href="./photo-prompts.html" class="marquee-item">
+        <img src="./samples/doodle-shadow.jpg" alt="寫實塗鴉分身影子" />
+        <div class="marquee-item-meta"><span class="marquee-item-title">寫實塗鴉分身影子</span><span class="marquee-item-tag">創意分身</span></div>
+      </a>
+      <a href="./photo-prompts.html" class="marquee-item">
+        <img src="./samples/jp-watercolor.jpg" alt="日系水彩速寫" />
+        <div class="marquee-item-meta"><span class="marquee-item-title">日系水彩速寫風</span><span class="marquee-item-tag">手繪插畫</span></div>
+      </a>
+      <a href="./photo-prompts.html" class="marquee-item">
+        <img src="./samples/face-on-glass.jpg" alt="人物臉貼玻璃" />
+        <div class="marquee-item-meta"><span class="marquee-item-title">人物臉貼玻璃桌布</span><span class="marquee-item-tag">互動特效</span></div>
+      </a>
+      <a href="./photo-prompts.html" class="marquee-item">
+        <img src="./samples/heart-hair.jpg" alt="愛心形狀頭髮" />
+        <div class="marquee-item-meta"><span class="marquee-item-title">愛心形狀頭髮寫真</span><span class="marquee-item-tag">夢幻寫真</span></div>
+      </a>
+      <a href="./photo-prompts.html" class="marquee-item">
+        <img src="./samples/terrarium-mini.jpg" alt="微縮玻璃生態瓶" />
+        <div class="marquee-item-meta"><span class="marquee-item-title">微縮玻璃生態瓶</span><span class="marquee-item-tag">材質模型</span></div>
+      </a>
+      <!-- Seamless duplicate -->
+      <a href="./photo-prompts.html" class="marquee-item" aria-hidden="true">
+        <img src="./samples/clay-chibi.jpg" alt="" />
+        <div class="marquee-item-meta"><span class="marquee-item-title">3D 黏土盲盒公仔</span><span class="marquee-item-tag">Q版公仔</span></div>
+      </a>
+      <a href="./photo-prompts.html" class="marquee-item" aria-hidden="true">
+        <img src="./samples/y2k-purikura.jpg" alt="" />
+        <div class="marquee-item-meta"><span class="marquee-item-title">Y2K 四格大頭貼</span><span class="marquee-item-tag">手機桌布</span></div>
+      </a>
+      <a href="./photo-prompts.html" class="marquee-item" aria-hidden="true">
+        <img src="./samples/doodle-shadow.jpg" alt="" />
+        <div class="marquee-item-meta"><span class="marquee-item-title">寫實塗鴉分身影子</span><span class="marquee-item-tag">創意分身</span></div>
+      </a>
+      <a href="./photo-prompts.html" class="marquee-item" aria-hidden="true">
+        <img src="./samples/jp-watercolor.jpg" alt="" />
+        <div class="marquee-item-meta"><span class="marquee-item-title">日系水彩速寫風</span><span class="marquee-item-tag">手繪插畫</span></div>
+      </a>
+      <a href="./photo-prompts.html" class="marquee-item" aria-hidden="true">
+        <img src="./samples/face-on-glass.jpg" alt="" />
+        <div class="marquee-item-meta"><span class="marquee-item-title">人物臉貼玻璃桌布</span><span class="marquee-item-tag">互動特效</span></div>
+      </a>
+      <a href="./photo-prompts.html" class="marquee-item" aria-hidden="true">
+        <img src="./samples/heart-hair.jpg" alt="" />
+        <div class="marquee-item-meta"><span class="marquee-item-title">愛心形狀頭髮寫真</span><span class="marquee-item-tag">夢幻寫真</span></div>
+      </a>
+      <a href="./photo-prompts.html" class="marquee-item" aria-hidden="true">
+        <img src="./samples/terrarium-mini.jpg" alt="" />
+        <div class="marquee-item-meta"><span class="marquee-item-title">微縮玻璃生態瓶</span><span class="marquee-item-tag">材質模型</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- STAGE 02: Interactive Prompt -> Style Live Simulator (with Breathing Blobs) -->
+  <section class="sim-section breath-section" id="simulator">
+    <div class="breath-blob breath-blob-a"></div>
+    <div class="breath-blob breath-blob-b"></div>
+
+    <div class="wrap">
+      <div class="sim-header reveal">
+        <div>
+          <div class="section-kicker">EXPERIENCE · INTERACTIVE SIMULATION</div>
+          <h2 class="section-heading">互動式 AI 風格生成動態模擬</h2>
+        </div>
+        <div class="sim-pills" id="simPills">
+          <button class="sim-pill active" data-sim="0">🧸 3D 黏土盲盒</button>
+          <button class="sim-pill" data-sim="1">📼 Y2K 四格拍貼</button>
+          <button class="sim-pill" data-sim="2">✨ 塗鴉分身影子</button>
+          <button class="sim-pill" data-sim="3">🎨 日系水彩速寫</button>
+          <button class="sim-pill" data-sim="4">🌿 微縮生態瓶</button>
+        </div>
+      </div>
+
+      <div class="sim-box reveal">
+        <div class="sim-terminal">
+          <div class="sim-term-bar">
+            <div class="sim-dots"><span></span><span></span><span></span></div>
+            <span id="simStatus">AI Prompt Terminal · 即時模擬中</span>
+          </div>
+          <div class="sim-term-body">
+            <div class="sim-term-label">INPUT PROMPT INSTRUCTION</div>
+            <div class="sim-typed-text"><span id="simTyped"></span><span class="typing-cursor"></span></div>
+          </div>
+          <div class="sim-term-footer">
+            <button class="sim-copy-btn" id="simCopyBtn">📋 複製此模擬提示詞</button>
+            <a href="./photo-prompts.html" style="color:#efbaa6;font-size:13px;text-decoration:none;">查看全部 123 款風格 →</a>
+          </div>
+        </div>
+
+        <div class="sim-preview-stage" id="simStage">
+          <img id="simPreviewImg" class="sim-preview-img" src="./samples/clay-chibi.jpg" alt="風格模擬預覽" />
+          <div class="sim-scanline"></div>
+          <div class="sim-preview-overlay">
+            <span id="simPreviewTitle">🧸 3D 黏土 Q 版盲盒公仔</span>
+            <span style="opacity:0.85;font-size:11.5px;">AI 渲染結果模擬</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Platform Metrics -->
+  <section class="concept-strip">
+    <div class="wrap concept-inner">
+      <div class="reveal">
+        <div class="section-kicker">CONCEPT · PLATFORM ARCHIVE</div>
+        <h2 class="section-heading">將散落的 AI 靈感，<br />收束成可即時取用的知識庫</h2>
+      </div>
+      <div class="concept-metrics reveal reveal-delay-1">
+        <div class="metric-box">
+          <div class="metric-val" id="countPhoto">0</div>
+          <div class="metric-lbl">照片風格提示詞</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" id="countSkill">0</div>
+          <div class="metric-lbl">AI SKILL 套件</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" id="countEdu">0</div>
+          <div class="metric-lbl">教育教材提示詞</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" id="countOther">0</div>
+          <div class="metric-lbl">其他應用分享</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 03: Five Portal Directory -->
+  <section class="portals-section breath-section" id="directory">
+    <div class="breath-blob breath-blob-a" style="top:12%;left:-100px;"></div>
+    <div class="breath-blob breath-blob-b" style="bottom:6%;right:-90px;"></div>
+
+    <div class="wrap">
+      <div class="portals-header reveal">
+        <div class="section-kicker">FLOW &amp; DIRECTORY · FIVE SPACES</div>
+        <h2 class="section-heading">LIN HOME 五大主題專區</h2>
+        <p class="portals-desc">從影像風格、技能模組打包下載，到教學與跨領域實戰應用，選擇你此刻需要的方向。</p>
+      </div>
+
+      <div class="portal-grid">
+        <!-- 01 -->
+        <a href="./photo-prompts.html" class="portal-card portal-featured reveal">
+          <div>
+            <div class="portal-index-row">
+              <span class="portal-num">01 / PHOTO STYLE PROMPTS</span>
+              <span class="portal-count" id="badgePhoto">載入中...</span>
+            </div>
+            <h3 class="portal-title">AI照片風格提示詞庫</h3>
+            <p class="portal-desc">
+              完整依 10 大主題分類呈現，涵蓋 Q 版公仔、Y2K 四格大頭貼、手繪插畫、上下對照海報與材質轉換等百款熱門玩法。每張縮圖皆附一鍵複製提示詞與詳情瀏覽，並支援社群自行上傳新增風格。
+            </p>
+            <div class="portal-features">
+              <span class="feature-tag">10 大主題分類</span>
+              <span class="feature-tag">範例縮圖預覽</span>
+              <span class="feature-tag">一鍵複製提示詞</span>
+              <span class="feature-tag">上傳新增風格</span>
+            </div>
+            <span class="portal-arrow">進入 AI 照片風格提示詞庫 →</span>
+          </div>
+          <div class="portal-preview-strip" aria-hidden="true">
+            <img src="./samples/clay-chibi.jpg" alt="3D黏土公仔風格" />
+            <img src="./samples/y2k-purikura.jpg" alt="Y2K四格拍貼風格" />
+            <img src="./samples/jp-watercolor.jpg" alt="日系水彩速寫風格" />
+            <img src="./samples/doodle-shadow.jpg" alt="塗鴉分身影子風格" />
+          </div>
+        </a>
+
+        <!-- 02 -->
+        <a href="./skills.html" class="portal-card reveal reveal-delay-1">
+          <div class="portal-index-row">
+            <span class="portal-num">02 / AI AGENT SKILLS</span>
+            <span class="portal-count" id="badgeSkill">載入中...</span>
+          </div>
+          <h3 class="portal-title">AI SKILL 技能分享區</h3>
+          <p class="portal-desc">
+            分享可重複套用的 AI Agent Skill 檔案與工作流套件。支援上傳單一或多個檔案（如 SKILL.md、腳本、設定檔或 ZIP），系統自動封裝打包，供大家一鍵下載完整 ZIP 檔。
+          </p>
+          <div class="portal-features">
+            <span class="feature-tag">多檔案上傳</span>
+            <span class="feature-tag">自動打包 ZIP</span>
+            <span class="feature-tag">一鍵下載 ZIP 檔</span>
+          </div>
+          <span class="portal-arrow">進入 AI SKILL 技能分享區 →</span>
+        </a>
+
+        <!-- 03 -->
+        <a href="./education.html" class="portal-card reveal reveal-delay-2">
+          <div class="portal-index-row">
+            <span class="portal-num">03 / EDUCATION PROMPTS</span>
+            <span class="portal-count" id="badgeEdu">載入中...</span>
+          </div>
+          <h3 class="portal-title">教育應用教材提示詞</h3>
+          <p class="portal-desc">
+            專為教師、講師與自學者打造的教學提示詞分享區，涵蓋教案設計、概念圖解、素養命題與評量規準。支援上傳教學範例圖片或示範影片，並提供一鍵複製提示詞。
+          </p>
+          <div class="portal-features">
+            <span class="feature-tag">支援圖片／影片上傳</span>
+            <span class="feature-tag">教學實例預覽</span>
+            <span class="feature-tag">提示詞一鍵複製</span>
+          </div>
+          <span class="portal-arrow">進入教育應用教材提示詞 →</span>
+        </a>
+
+        <!-- 04 -->
+        <a href="./other.html" class="portal-card reveal reveal-delay-3" style="grid-column: span 12;">
+          <div class="portal-index-row">
+            <span class="portal-num">04 / OTHER APPLICATIONS</span>
+            <span class="portal-count" id="badgeOther">載入中...</span>
+          </div>
+          <h3 class="portal-title">其他應用類別分享</h3>
+          <p class="portal-desc">
+            集結辦公自動化、影音腳本企劃、生活效率與跨領域 AI 創意應用。支援上傳圖片或實作展示影片，完整保留提示詞與使用心得，隨時一鍵複製套用。
+          </p>
+          <div class="portal-features">
+            <span class="feature-tag">跨領域 AI 應用</span>
+            <span class="feature-tag">支援圖片／影片上傳</span>
+            <span class="feature-tag">提示詞一鍵複製</span>
+          </div>
+          <span class="portal-arrow">進入其他應用類別分享 →</span>
+        </a>
+
+        <!-- 05 -->
+        <a href="./admin.html" class="portal-card portal-admin reveal reveal-delay-4">
+          <div>
+            <div class="portal-index-row" style="margin-bottom: 10px;">
+              <span class="portal-num">05 / SYSTEM ADMINISTRATION</span>
+            </div>
+            <h3 class="portal-title">系統管理區</h3>
+            <p class="portal-desc">
+              管理者專屬後台（預設帳號 admin）。可統一管理照片風格提示詞、分類、AI SKILL 檔案、教育教材、其他應用分享與修改管理者密碼。
+            </p>
+          </div>
+          <span class="portal-arrow" id="adminPortalCta">登入系統管理區 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="compass-footer">
+    <div class="wrap compass-footer-inner">
+      <div>© 2026 <strong>LIN HOME 分享平台</strong> · Creative AI Prompts &amp; Skills Compass</div>
+      <div class="footer-links">
+        <a href="./photo-prompts.html">照片風格庫</a>
+        <a href="./skills.html">AI SKILL</a>
+        <a href="./education.html">教育應用</a>
+        <a href="./other.html">其他應用</a>
+        <a href="./admin.html">系統管理</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // 1. Scroll Progress + Header Elevation + Multi-layer Mountain Parallax
+      const progressBar = document.getElementById('scrollProgress');
+      const header = document.getElementById('siteHeader');
+      const hillFar = document.getElementById('hillFar');
+      const hillMid = document.getElementById('hillMid');
+      const hillNear = document.getElementById('hillNear');
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = `${docH > 0 ? Math.min(100, (y / docH) * 100) : 0}%`;
+        header.classList.toggle('scrolled', y > 24);
+
+        if (y < 900) {
+          hillFar.style.transform = `translate3d(0, ${y * 0.14}px, 0)`;
+          hillMid.style.transform = `translate3d(0, ${y * 0.08}px, 0)`;
+          hillNear.style.transform = `translate3d(0, ${y * 0.03}px, 0)`;
+        }
+      }, { passive: true });
+
+      // 2. Arched Doorway Crossfade Slideshow + Subtle 3D Mouse Tilt
+      const slides = Array.from(document.querySelectorAll('#heroDoor img'));
+      const labelEl = document.getElementById('heroSlideLabel');
+      let idx = 0;
+      setInterval(() => {
+        slides[idx].classList.remove('active');
+        idx = (idx + 1) % slides.length;
+        slides[idx].classList.add('active');
+        labelEl.textContent = slides[idx].dataset.label || '';
+      }, 3600);
+
+      const heroStage = document.getElementById('heroStage');
+      const heroDoor = document.getElementById('heroDoor');
+      if (heroStage && heroDoor) {
+        heroStage.addEventListener('mousemove', (e) => {
+          const r = heroStage.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          heroDoor.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 8}deg) translate3d(${x * 8}px, ${y * 6}px, 0)`;
+        });
+        heroStage.addEventListener('mouseleave', () => {
+          heroDoor.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
+
+      // 3. Interactive Prompt -> Style Live Simulator
+      const SIM_PRESETS = [
+        {
+          title: '🧸 3D 黏土 Q 版盲盒公仔',
+          img: './samples/clay-chibi.jpg',
+          prompt: '將上傳照片中的人物轉換為 3D 手工黏土材質的 Q 版盲盒公仔，嚴格保留五官特徵、髮型與服裝細節，呈現可愛 2 頭身比例與溫潤微光澤，放置於奶油色展示盒內，柔和棚拍光影。',
+        },
+        {
+          title: '📼 Y2K 四格拍貼機大頭貼',
+          img: './samples/y2k-purikura.jpg',
+          prompt: '保留本人五官特徵，製作千禧年復古 Y2K 日系 2x2 四格拍貼機大頭貼，微魚眼鏡頭張力搭配 CCD 閃光柔焦與底片顆粒，周圍點綴粉紅愛心、蝴蝶與閃亮星星貼紙。',
+        },
+        {
+          title: '✨ 寫實塗鴉分身影子',
+          img: './samples/doodle-shadow.jpg',
+          prompt: '保留原照片人物的寫實質感與自然陽光背景，將牆面上的影子轉化為手繪黑色炭筆塗鴉風格分身角色，擺出淘氣超人姿勢並點綴手繪星星與動態線條，形成強烈虛實反差。',
+        },
+        {
+          title: '🎨 日系手繪水彩速寫風',
+          img: './samples/jp-watercolor.jpg',
+          prompt: '將照片轉換為日系手繪水彩速寫插畫，保留臉部神韻與髮型，使用隨性鬆散墨線結合淡雅粉彩水彩暈染與輕微潑墨，純白紙張留白背景點綴小星星與植物塗鴉。',
+        },
+        {
+          title: '🌿 微縮玻璃生態瓶公仔',
+          img: './samples/terrarium-mini.jpg',
+          prompt: '將主角製作成精緻微縮小人偶，悠閒坐在透明圓形玻璃生態瓶內的苔蘚草地上，周圍點綴迷你蕨類、小蘑菇與暖黃色微型串燈，微距景深與自然窗光玻璃折射感。',
+        },
+      ];
+
+      const simTyped = document.getElementById('simTyped');
+      const simStage = document.getElementById('simStage');
+      const simImg = document.getElementById('simPreviewImg');
+      const simTitle = document.getElementById('simPreviewTitle');
+      const simStatus = document.getElementById('simStatus');
+      const simCopyBtn = document.getElementById('simCopyBtn');
+      const simPills = document.querySelectorAll('.sim-pill');
+      let simCurrent = 0;
+      let typeTimer = null;
+
+      function runSimulation(index) {
+        simCurrent = index;
+        const preset = SIM_PRESETS[index];
+        simPills.forEach((p, i) => p.classList.toggle('active', i === index));
+
+        simStage.classList.remove('scanning');
+        void simStage.offsetWidth;
+        simStage.classList.add('scanning');
+        simStatus.textContent = 'AI Prompt Terminal · 正在模擬風格轉換...';
+
+        setTimeout(() => {
+          simImg.src = preset.img;
+          simTitle.textContent = preset.title;
+        }, 240);
+
+        setTimeout(() => {
+          simStage.classList.remove('scanning');
+          simStatus.textContent = 'AI Prompt Terminal · 模擬完成 ✓';
+        }, 880);
+
+        clearInterval(typeTimer);
+        simTyped.textContent = '';
+        let pos = 0;
+        typeTimer = setInterval(() => {
+          pos += 2;
+          simTyped.textContent = preset.prompt.slice(0, pos);
+          if (pos >= preset.prompt.length) clearInterval(typeTimer);
+        }, 22);
+      }
+
+      simPills.forEach((btn) => btn.addEventListener('click', () => runSimulation(Number(btn.dataset.sim))));
+
+      simCopyBtn.addEventListener('click', async () => {
+        const txt = SIM_PRESETS[simCurrent].prompt;
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(txt);
+          simCopyBtn.textContent = '✓ 已複製此提示詞';
+          setTimeout(() => (simCopyBtn.textContent = '📋 複製此模擬提示詞'), 1600);
+        } catch {}
+      });
+
+      runSimulation(0);
+
+      // 4. Scroll Reveal + Count-Up Animation
+      function animateCount(el, target) {
+        const duration = 900;
+        const startTime = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // 5. Live platform counts
+      fetch('/api/overview', { credentials: 'same-origin' })
+        .then((r) => r.json())
+        .then((data) => {
+          const c = data.counts || {};
+          animateCount(document.getElementById('countPhoto'), c.photoPrompts ?? 0);
+          animateCount(document.getElementById('countSkill'), c.skills ?? 0);
+          animateCount(document.getElementById('countEdu'), c.education ?? 0);
+          animateCount(document.getElementById('countOther'), c.other ?? 0);
+
+          document.getElementById('badgePhoto').textContent = `${c.photoPrompts ?? 0} 款風格 · ${c.photoCategories ?? 0} 分類`;
+          document.getElementById('badgeSkill').textContent = `${c.skills ?? 0} 個技能套件`;
+          document.getElementById('badgeEdu').textContent = `${c.education ?? 0} 筆教材提示詞`;
+          document.getElementById('badgeOther').textContent = `${c.other ?? 0} 筆應用分享`;
+
+          if (data.admin && data.admin.authenticated) {
+            document.getElementById('adminPortalCta').textContent = `進入後台 (${data.admin.username}) →`;
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>

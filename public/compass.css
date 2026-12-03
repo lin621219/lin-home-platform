@@ -1,0 +1,1130 @@
+:root {
+  /* Authentic Cielia Compass Palette */
+  --sky-top: #b4d0d9;
+  --sky-mist: #e9f1f2;
+  --paper: #fffdfd;
+  --sand-light: #ece4da;
+  --sand-mid: #e1dccd;
+  --peach: #efbaa6;
+  --ocean: #2f7ea3;
+  --deep-slate: #21323a;
+  --ink: #535251;
+  --ink-soft: #6e6a68;
+  --line: rgba(83, 82, 81, 0.14);
+  --shadow-card: 0 16px 42px rgba(33, 50, 58, 0.08);
+  --shadow-hover: 0 24px 56px rgba(33, 50, 58, 0.14);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.mincho,
+.serif {
+  font-family: 'Shippori Mincho', 'Noto Serif TC', Georgia, serif;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Top Scroll Progress Hairline */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ocean), var(--sky-top), var(--peach));
+  z-index: 120;
+  transition: width 0.08s linear;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.09s; }
+.reveal-delay-2 { transition-delay: 0.18s; }
+.reveal-delay-3 { transition-delay: 0.27s; }
+.reveal-delay-4 { transition-delay: 0.36s; }
+
+/* Floating Translucent Header */
+.compass-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: rgba(255, 253, 253, 0.78);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(83, 82, 81, 0.08);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.compass-header.scrolled {
+  background: rgba(255, 253, 253, 0.94);
+  box-shadow: 0 6px 24px rgba(33, 50, 58, 0.06);
+}
+
+.compass-header-inner {
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.compass-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--deep-slate);
+}
+
+.compass-logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ocean);
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  color: var(--ocean);
+  transition: transform 0.6s var(--ease);
+}
+
+.compass-logo:hover .compass-logo-mark {
+  transform: rotate(90deg);
+}
+
+.compass-logo-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.1;
+}
+
+.compass-logo-sub {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.compass-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.compass-nav a {
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+  position: relative;
+  padding: 4px 0;
+  transition: color 0.25s ease;
+}
+
+.compass-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--ocean);
+  transition: width 0.3s var(--ease);
+}
+
+.compass-nav a:hover,
+.compass-nav a.active {
+  color: var(--ocean);
+}
+
+.compass-nav a:hover::after,
+.compass-nav a.active::after {
+  width: 100%;
+}
+
+/* ============================================================
+   STAGE 01: CIELIA COMPASS LAYERED PARALLAX STORYBOOK HERO
+   ============================================================ */
+.compass-stage {
+  position: relative;
+  min-height: 92vh;
+  padding-top: 110px;
+  padding-bottom: 140px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #b4d0d9 0%, #d4e6ec 38%, #e9f1f2 72%, #ece4da 100%);
+  display: flex;
+  align-items: center;
+}
+
+/* Drifting Clouds & Birds (Cielia birdDrift signature) */
+.sky-clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 253, 253, 0.72);
+  filter: blur(2px);
+}
+
+.cloud-1 {
+  width: 240px;
+  height: 56px;
+  top: 13%;
+  left: -6%;
+  animation: cloudDrift 46s linear infinite;
+}
+
+.cloud-2 {
+  width: 180px;
+  height: 44px;
+  top: 24%;
+  left: 55%;
+  opacity: 0.6;
+  animation: cloudDrift 58s linear infinite reverse;
+}
+
+.cloud-3 {
+  width: 280px;
+  height: 62px;
+  top: 9%;
+  right: -10%;
+  opacity: 0.55;
+  animation: cloudDrift 52s linear infinite;
+}
+
+@keyframes cloudDrift {
+  0% { transform: translateX(-60px); }
+  50% { transform: translateX(70px); }
+  100% { transform: translateX(-60px); }
+}
+
+.bird-flock {
+  position: absolute;
+  top: 18%;
+  left: 16%;
+  width: 120px;
+  opacity: 0.55;
+  color: var(--deep-slate);
+  animation: birdDrift 18s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes birdDrift {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+  50% { transform: translate(65px, -18px) scale(1.06); opacity: 0.75; }
+  100% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+}
+
+/* Multi-layer Parallax Hills & Meadow at Bottom of Stage */
+.stage-landscape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 260px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hill-layer {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 0;
+  width: 108%;
+  height: auto;
+  will-change: transform;
+}
+
+.stage-content-grid {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.stage-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 253, 253, 0.78);
+  border: 1px solid rgba(47, 126, 163, 0.22);
+  color: var(--ocean);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  margin-bottom: 22px;
+}
+
+.stage-title {
+  font-family: 'Shippori Mincho', 'Noto Serif TC', serif;
+  font-size: clamp(32px, 4.3vw, 50px);
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: 0.08em;
+  color: var(--deep-slate);
+  margin-bottom: 20px;
+}
+
+.stage-desc {
+  font-size: 15.5px;
+  color: var(--ink);
+  max-width: 520px;
+  margin-bottom: 30px;
+  line-height: 1.9;
+}
+
+.stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn-compass {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  border: 1.5px solid var(--deep-slate);
+  background: var(--deep-slate);
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.35s var(--ease);
+}
+
+.btn-compass:hover {
+  background: var(--ocean);
+  border-color: var(--ocean);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(47, 126, 163, 0.28);
+}
+
+.btn-compass-soft {
+  background: rgba(255, 253, 253, 0.85);
+  color: var(--deep-slate);
+  border-color: rgba(33, 50, 58, 0.22);
+}
+
+.btn-compass-soft:hover {
+  background: #fff;
+  border-color: var(--ocean);
+  color: var(--ocean);
+}
+
+/* Arched Portal Doorway + Floating Kompas Visual (Cielia door + kompasFloat) */
+.portal-door-stage {
+  position: relative;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kompas-badge-float {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 96px;
+  height: 96px;
+  z-index: 7;
+  animation: kompasFloat 5.2s ease-in-out infinite;
+  filter: drop-shadow(0 12px 20px rgba(33, 50, 58, 0.14));
+}
+
+@keyframes kompasFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+.arched-door-frame {
+  position: relative;
+  width: 286px;
+  height: 392px;
+  border-radius: 150px 150px 16px 16px;
+  background: var(--paper);
+  padding: 10px;
+  box-shadow: 0 28px 60px rgba(33, 50, 58, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  z-index: 4;
+  transition: transform 0.25s ease-out;
+}
+
+.arched-door-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 142px 142px 10px 10px;
+  overflow: hidden;
+  background: var(--sand-light);
+}
+
+.arched-door-inner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.09);
+  transition: opacity 0.95s var(--ease), transform 4.8s ease-out;
+}
+
+.arched-door-inner img.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.door-caption {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(33, 50, 58, 0.78);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  z-index: 5;
+}
+
+.door-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--peach);
+  box-shadow: 0 0 0 4px rgba(239, 186, 166, 0.3);
+  margin-right: 7px;
+  display: inline-block;
+}
+
+.satellite-polaroid {
+  position: absolute;
+  background: var(--paper);
+  padding: 6px 6px 18px;
+  border-radius: 6px;
+  box-shadow: 0 16px 34px rgba(33, 50, 58, 0.14);
+  z-index: 5;
+}
+
+.satellite-polaroid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
+}
+
+.sat-left {
+  width: 118px;
+  height: 126px;
+  left: 6px;
+  bottom: 44px;
+  transform: rotate(-7deg);
+  animation: kompasFloat 6.4s ease-in-out infinite;
+}
+
+.sat-right {
+  width: 112px;
+  height: 120px;
+  right: 10px;
+  bottom: 24px;
+  transform: rotate(6deg);
+  animation: kompasFloat 7.2s ease-in-out infinite reverse;
+}
+
+/* ============================================================
+   BREATHING BLOBS BACKGROUND (Cielia faqBreathA / faqBreathB)
+   ============================================================ */
+.breath-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.breath-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(65px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.breath-blob-a {
+  width: 360px;
+  height: 360px;
+  background: rgba(180, 208, 217, 0.42);
+  top: -80px;
+  left: -80px;
+  animation: faqBreathA 12s ease-in-out infinite;
+}
+
+.breath-blob-b {
+  width: 340px;
+  height: 340px;
+  background: rgba(239, 186, 166, 0.34);
+  bottom: -90px;
+  right: -70px;
+  animation: faqBreathB 14s ease-in-out infinite;
+}
+
+@keyframes faqBreathA {
+  0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.45; }
+  50% { transform: scale(1.14) translate(24px, 18px); opacity: 0.72; }
+}
+
+@keyframes faqBreathB {
+  0%, 100% { transform: scale(1.08) translate(0, 0); opacity: 0.4; }
+  50% { transform: scale(0.92) translate(-22px, -16px); opacity: 0.68; }
+}
+
+/* ============================================================
+   INFINITE DRIFTING VISUAL GALLERY MARQUEE
+   ============================================================ */
+.marquee-band {
+  padding: 28px 0;
+  background: var(--sand-light);
+  border-top: 1px solid rgba(83, 82, 81, 0.08);
+  border-bottom: 1px solid rgba(83, 82, 81, 0.1);
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee-band::before,
+.marquee-band::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.marquee-band::before { left: 0; background: linear-gradient(90deg, var(--sand-light), transparent); }
+.marquee-band::after { right: 0; background: linear-gradient(270deg, var(--sand-light), transparent); }
+
+.marquee-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.marquee-band:hover .marquee-track { animation-play-state: paused; }
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-item {
+  width: 214px;
+  background: var(--paper);
+  border: 1px solid rgba(83, 82, 81, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--deep-slate);
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(33, 50, 58, 0.05);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.marquee-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.marquee-item img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.marquee-item-meta {
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.marquee-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.marquee-item-tag {
+  font-size: 10.5px;
+  color: var(--ocean);
+  background: var(--sky-mist);
+  padding: 2px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   EXPERIENCE / INTERACTIVE PROMPT -> STYLE SIMULATOR
+   ============================================================ */
+.sim-section {
+  padding: 88px 0;
+  background: var(--sky-mist);
+  border-bottom: 1px solid rgba(83, 82, 81, 0.08);
+}
+
+.section-kicker {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 12.5px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ocean);
+  margin-bottom: 8px;
+}
+
+.section-heading {
+  font-family: 'Shippori Mincho', 'Noto Serif TC', serif;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: var(--deep-slate);
+  line-height: 1.4;
+}
+
+.sim-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.sim-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sim-pill {
+  padding: 9px 17px;
+  border-radius: 999px;
+  border: 1px solid rgba(47, 126, 163, 0.25);
+  background: rgba(255, 253, 253, 0.85);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+}
+
+.sim-pill:hover {
+  border-color: var(--ocean);
+  color: var(--ocean);
+}
+
+.sim-pill.active {
+  background: var(--deep-slate);
+  color: #fff;
+  border-color: var(--deep-slate);
+  box-shadow: 0 8px 20px rgba(33, 50, 58, 0.16);
+}
+
+.sim-box {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 26px;
+  background: var(--paper);
+  border: 1px solid rgba(83, 82, 81, 0.1);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: var(--shadow-card);
+}
+
+.sim-terminal {
+  display: flex;
+  flex-direction: column;
+  background: var(--deep-slate);
+  color: #eef4f7;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sim-term-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+  background: #17242a;
+  font-size: 12px;
+  color: #a6bfc9;
+}
+
+.sim-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.sim-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.sim-dots span:nth-child(1) { background: var(--peach); }
+.sim-dots span:nth-child(2) { background: var(--sky-top); }
+.sim-dots span:nth-child(3) { background: #8ec5b6; }
+
+.sim-term-body {
+  padding: 22px;
+  flex: 1;
+}
+
+.sim-term-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--peach);
+  margin-bottom: 10px;
+}
+
+.sim-typed-text {
+  font-size: 14.5px;
+  line-height: 1.9;
+  min-height: 138px;
+  white-space: pre-wrap;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 16px;
+  background: var(--peach);
+  vertical-align: middle;
+  margin-left: 3px;
+  animation: blinkCursor 0.85s steps(1) infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.sim-term-footer {
+  padding: 14px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sim-copy-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--peach);
+  background: rgba(239, 186, 166, 0.16);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.sim-copy-btn:hover {
+  background: var(--peach);
+  color: var(--deep-slate);
+}
+
+.sim-preview-stage {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 320px;
+  background: var(--sand-light);
+}
+
+.sim-preview-img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  max-height: 380px;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.45s ease, transform 0.65s var(--ease), filter 0.45s ease;
+}
+
+.sim-preview-stage.scanning .sim-preview-img {
+  filter: blur(5px) brightness(1.06);
+  transform: scale(1.05);
+}
+
+.sim-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  top: 0;
+  background: linear-gradient(90deg, transparent, var(--peach), #ffffff, var(--sky-top), transparent);
+  box-shadow: 0 0 18px 4px rgba(180, 208, 217, 0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sim-preview-stage.scanning .sim-scanline {
+  opacity: 1;
+  animation: scanDown 0.85s var(--ease) forwards;
+}
+
+@keyframes scanDown {
+  0% { top: 0%; opacity: 1; }
+  100% { top: 100%; opacity: 0.2; }
+}
+
+.sim-preview-overlay {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(33, 50, 58, 0.78);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+/* ============================================================
+   METRICS & STORY FLOW STRIP
+   ============================================================ */
+.concept-strip {
+  padding: 64px 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.concept-inner {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.concept-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.metric-box {
+  padding: 24px 14px;
+  border-radius: 14px;
+  background: var(--sky-mist);
+  border: 1px solid rgba(47, 126, 163, 0.12);
+  text-align: center;
+  transition: transform 0.3s var(--ease), background 0.3s ease;
+}
+
+.metric-box:nth-child(even) {
+  background: var(--sand-light);
+  border-color: rgba(83, 82, 81, 0.1);
+}
+
+.metric-box:hover {
+  transform: translateY(-4px);
+}
+
+.metric-val {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--deep-slate);
+  line-height: 1.1;
+}
+
+.metric-lbl {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   5 PORTAL DIRECTORY (CIELIA EXPERIENCE CARDS)
+   ============================================================ */
+.portals-section {
+  padding: 92px 0 104px;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--sand-light) 100%);
+}
+
+.portals-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 54px;
+}
+
+.portals-desc {
+  margin-top: 12px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.portal-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+.portal-card {
+  grid-column: span 6;
+  background: var(--paper);
+  border: 1px solid rgba(83, 82, 81, 0.12);
+  border-radius: 18px;
+  padding: 36px 34px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.portal-card.portal-featured {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 32px;
+  align-items: center;
+  background: linear-gradient(135deg, #fffdfd 0%, #e9f1f2 100%);
+}
+
+.portal-card.portal-admin {
+  grid-column: span 12;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 30px 36px;
+  background: var(--deep-slate);
+  color: #fff;
+  border-color: var(--deep-slate);
+}
+
+.portal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--ocean);
+}
+
+.portal-index-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.portal-num {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 12.5px;
+  letter-spacing: 0.22em;
+  color: var(--ocean);
+  text-transform: uppercase;
+}
+
+.portal-admin .portal-num { color: var(--peach); }
+
+.portal-count {
+  font-size: 12px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--sky-mist);
+  color: var(--ocean);
+  font-weight: 500;
+}
+
+.portal-title {
+  font-family: 'Shippori Mincho', 'Noto Serif TC', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--deep-slate);
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.portal-admin .portal-title { color: #fff; }
+
+.portal-desc {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 20px;
+  line-height: 1.85;
+}
+
+.portal-admin .portal-desc { color: #cbd5e1; margin-bottom: 0; }
+
+.portal-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.feature-tag {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--sand-light);
+  color: var(--ink);
+}
+
+.portal-arrow {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ocean);
+  transition: transform 0.25s var(--ease);
+}
+
+.portal-card:hover .portal-arrow { transform: translateX(6px); }
+.portal-admin .portal-arrow { color: var(--peach); margin-top: 0; flex-shrink: 0; }
+
+.portal-preview-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.portal-preview-strip img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #fff;
+  box-shadow: 0 8px 18px rgba(33, 50, 58, 0.08);
+  transition: transform 0.45s var(--ease);
+}
+
+.portal-card:hover .portal-preview-strip img:nth-child(odd) { transform: scale(1.04); }
+.portal-card:hover .portal-preview-strip img:nth-child(even) { transform: translateY(-3px) scale(1.03); }
+
+/* Footer */
+.compass-footer {
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  padding: 44px 0;
+}
+
+.compass-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-links a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.footer-links a:hover { color: var(--ocean); }
+
+@media (max-width: 960px) {
+  .stage-content-grid,
+  .concept-inner,
+  .sim-box,
+  .portal-card.portal-featured {
+    grid-template-columns: 1fr;
+  }
+  .portal-door-stage { height: 390px; }
+  .sat-left, .sat-right { display: none; }
+  .portal-card { grid-column: span 12; }
+  .portal-card.portal-admin { flex-direction: column; align-items: flex-start; }
+  .concept-metrics { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .compass-nav { display: none; }
+  .compass-stage { padding-top: 96px; padding-bottom: 120px; }
+}

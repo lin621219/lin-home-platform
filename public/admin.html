@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>系統管理區｜LIN HOME 分享平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./compass.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./api-config.js"></script>
+  <style>
+    body { background: var(--ivory); color: var(--navy); }
+    .admin-shell { max-width: 1100px; margin: 40px auto 72px; padding: 0 24px; }
+    .login-card { max-width: 440px; margin: 64px auto; background: var(--alabaster); border: 1px solid var(--line); border-radius: 14px; padding: 36px 32px; box-shadow: var(--shadow-soft); }
+    .panel-card { background: var(--alabaster); border: 1px solid var(--line); border-radius: 14px; padding: 28px; box-shadow: var(--shadow-soft); }
+  </style>
+</head>
+<body>
+  <header class="compass-header">
+    <div class="wrap compass-header-inner">
+      <a href="./index.html" class="compass-logo">
+        <span class="compass-logo-mark">✦</span>
+        <div>
+          <div class="compass-logo-title">LIN HOME</div>
+          <div class="compass-logo-sub">系統管理區</div>
+        </div>
+      </a>
+      <nav class="compass-nav">
+        <a href="./index.html">首頁</a>
+        <a href="./photo-prompts.html">AI照片風格提示詞庫</a>
+        <a href="./skills.html">AI SKILL 技能分享區</a>
+        <a href="./education.html">教育應用教材提示詞</a>
+        <a href="./other.html">其他應用類別分享</a>
+        <a href="./admin.html" class="active">系統管理區</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <!-- Login View -->
+    <section id="loginView" class="login-card hidden">
+      <div class="login-header">
+        <div class="section-label">05 / SYSTEM ADMINISTRATION</div>
+        <h1 class="modal-title serif">LIN HOME 系統管理登入</h1>
+        <p class="modal-subtitle">請輸入管理者帳號密碼以維護各專區內容</p>
+      </div>
+      <form id="pageLoginForm" class="styled-form">
+        <div class="form-group">
+          <label for="uInput">管理者帳號</label>
+          <input type="text" id="uInput" required placeholder="admin" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="pInput">管理者密碼</label>
+          <input type="password" id="pInput" required placeholder="請輸入密碼" autocomplete="current-password" />
+        </div>
+        <div class="form-error hidden" id="pageLoginErr"></div>
+        <button type="submit" class="btn btn-primary btn-full">登入系統管理區</button>
+      </form>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboardView" class="panel-card hidden">
+      <div class="admin-header" style="padding-right:0;">
+        <div>
+          <div class="section-label">05 / SYSTEM ADMINISTRATION</div>
+          <h1 class="modal-title serif">LIN HOME 全站系統管理控制台</h1>
+          <p class="modal-subtitle">目前登入：<strong id="curAdmin">admin</strong></p>
+        </div>
+        <div class="admin-header-btns">
+          <button class="btn btn-outline btn-sm" id="logoutBtn">登出</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="photo">照片風格提示詞 (<span id="cntPhoto">0</span>)</button>
+        <button class="admin-tab" data-tab="cats">照片分類 (<span id="cntCat">0</span>)</button>
+        <button class="admin-tab" data-tab="skills">AI SKILL (<span id="cntSkill">0</span>)</button>
+        <button class="admin-tab" data-tab="edu">教育教材 (<span id="cntEdu">0</span>)</button>
+        <button class="admin-tab" data-tab="other">其他應用 (<span id="cntOther">0</span>)</button>
+        <button class="admin-tab" data-tab="sec">帳號安全</button>
+      </div>
+
+      <div class="admin-tab-pane active" id="pane-photo">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>縮圖</th><th>風格名稱</th><th>複製數</th><th>操作</th></tr></thead>
+            <tbody id="tbPhoto"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-tab-pane" id="pane-cats">
+        <form id="catAddForm" class="inline-cat-form">
+          <input type="text" id="catIcon" placeholder="圖示（如 🎬）" maxlength="4" style="width:110px;" />
+          <input type="text" id="catName" required placeholder="新分類名稱" />
+          <input type="text" id="catDesc" placeholder="簡短說明" />
+          <button type="submit" class="btn btn-primary btn-sm">新增分類</button>
+        </form>
+        <div class="admin-cat-list" id="catList"></div>
+      </div>
+
+      <div class="admin-tab-pane" id="pane-skills">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>技能名稱</th><th>分類</th><th>檔案數 / 下載數</th><th>操作</th></tr></thead>
+            <tbody id="tbSkills"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-tab-pane" id="pane-edu">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>標題</th><th>分類</th><th>媒體類型</th><th>複製數</th><th>操作</th></tr></thead>
+            <tbody id="tbEdu"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-tab-pane" id="pane-other">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>標題</th><th>分類</th><th>媒體類型</th><th>複製數</th><th>操作</th></tr></thead>
+            <tbody id="tbOther"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-tab-pane" id="pane-sec">
+        <form id="pwForm" class="styled-form" style="max-width:420px;">
+          <div class="form-group">
+            <label for="oldPw">目前密碼</label>
+            <input type="password" id="oldPw" required />
+          </div>
+          <div class="form-group">
+            <label for="newPw">新密碼（至少 6 碼）</label>
+            <input type="password" id="newPw" required minlength="6" />
+          </div>
+          <div class="form-error hidden" id="pwErr"></div>
+          <div class="form-success hidden" id="pwOk"></div>
+          <button type="submit" class="btn btn-primary">更新管理者密碼</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      let tmr;
+      function toast(m) { const el=$('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(tmr); tmr=setTimeout(()=>el.classList.remove('show'),2400); }
+
+      async function api(url, opt = {}) {
+        const res = await fetch(url, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json', ...(opt.headers||{}) }, ...opt });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || '操作失敗');
+        return data;
+      }
+
+      async function loadAll() {
+        const me = await api('/api/admin/me');
+        if (!me.authenticated) {
+          $('loginView').classList.remove('hidden');
+          $('dashboardView').classList.add('hidden');
+          return;
+        }
+        $('loginView').classList.add('hidden');
+        $('dashboardView').classList.remove('hidden');
+        $('curAdmin').textContent = me.username;
+
+        const [pData, sData, eData, oData] = await Promise.all([
+          api('/api/prompts'),
+          api('/api/skills'),
+          api('/api/hub/education'),
+          api('/api/hub/other'),
+        ]);
+
+        const prompts = pData.prompts || [];
+        const cats = pData.categories || [];
+        const skills = sData.skills || [];
+        const edu = eData.items || [];
+        const other = oData.items || [];
+
+        $('cntPhoto').textContent = prompts.length;
+        $('cntCat').textContent = cats.length;
+        $('cntSkill').textContent = skills.length;
+        $('cntEdu').textContent = edu.length;
+        $('cntOther').textContent = other.length;
+
+        $('tbPhoto').innerHTML = prompts.map((p) => `
+          <tr>
+            <td><img class="admin-thumb" src="${esc(p.imageUrl)}" referrerpolicy="no-referrer" alt="" /></td>
+            <td><strong>${esc(p.title)}</strong></td>
+            <td>${p.copies || 0}</td>
+            <td><button class="btn btn-danger btn-sm" data-del="prompt" data-id="${esc(p.id)}">刪除</button></td>
+          </tr>
+        `).join('');
+
+        $('catList').innerHTML = cats.map((c) => `
+          <div class="admin-cat-item">
+            <div class="admin-cat-info"><span>${esc(c.icon)}</span><strong>${esc(c.name)}</strong></div>
+            <button class="btn btn-danger btn-sm" data-del="cat" data-id="${esc(c.id)}">刪除</button>
+          </div>
+        `).join('');
+
+        $('tbSkills').innerHTML = skills.map((s) => `
+          <tr>
+            <td><strong>${esc(s.title)}</strong></td>
+            <td>${esc(s.category)}</td>
+            <td>${(s.files||[]).length} 檔 / ${s.downloads || 0} 次</td>
+            <td>
+              <a href="/api/skills/${encodeURIComponent(s.id)}/download" class="btn btn-outline btn-sm">下載 ZIP</a>
+              <button class="btn btn-danger btn-sm" data-del="skill" data-id="${esc(s.id)}">刪除</button>
+            </td>
+          </tr>
+        `).join('');
+
+        const renderHubRows = (arr, sec) => arr.map((x) => `
+          <tr>
+            <td><strong>${esc(x.title)}</strong></td>
+            <td>${esc(x.category)}</td>
+            <td>${x.mediaType === 'video' ? '🎬 影片' : x.mediaType === 'image' ? '🖼️ 圖片' : '📝 純文字'}</td>
+            <td>${x.copies || 0}</td>
+            <td><button class="btn btn-danger btn-sm" data-del="${sec}" data-id="${esc(x.id)}">刪除</button></td>
+          </tr>
+        `).join('');
+
+        $('tbEdu').innerHTML = renderHubRows(edu, 'education');
+        $('tbOther').innerHTML = renderHubRows(other, 'other');
+      }
+
+      document.querySelectorAll('.admin-tab').forEach((t) => {
+        t.addEventListener('click', () => {
+          document.querySelectorAll('.admin-tab').forEach((x) => x.classList.remove('active'));
+          document.querySelectorAll('.admin-tab-pane').forEach((x) => x.classList.remove('active'));
+          t.classList.add('active');
+          $(`pane-${t.dataset.tab}`).classList.add('active');
+        });
+      });
+
+      $('pageLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('pageLoginErr').classList.add('hidden');
+        try {
+          await api('/api/admin/login', {
+            method: 'POST',
+            body: JSON.stringify({ username: $('uInput').value.trim(), password: $('pInput').value }),
+          });
+          toast('登入成功！');
+          loadAll();
+        } catch (err) {
+          $('pageLoginErr').textContent = err.message;
+          $('pageLoginErr').classList.remove('hidden');
+        }
+      });
+
+      $('logoutBtn').addEventListener('click', async () => {
+        await api('/api/admin/logout', { method: 'POST' });
+        toast('已登出');
+        loadAll();
+      });
+
+      $('dashboardView').addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-del]');
+        if (!btn) return;
+        const { del, id } = btn.dataset;
+        if (!confirm('確定要刪除此項目嗎？')) return;
+        try {
+          if (del === 'prompt') await api(`/api/prompts/${encodeURIComponent(id)}`, { method: 'DELETE' });
+          else if (del === 'cat') await api(`/api/categories/${encodeURIComponent(id)}`, { method: 'DELETE' });
+          else if (del === 'skill') await api(`/api/skills/${encodeURIComponent(id)}`, { method: 'DELETE' });
+          else if (del === 'education' || del === 'other') await api(`/api/hub/${del}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+          toast('已刪除');
+          loadAll();
+        } catch (err) {
+          toast(err.message);
+        }
+      });
+
+      $('catAddForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await api('/api/categories', {
+            method: 'POST',
+            body: JSON.stringify({ icon: $('catIcon').value.trim() || '🏷️', name: $('catName').value.trim(), description: $('catDesc').value.trim() }),
+          });
+          $('catAddForm').reset();
+          toast('已新增分類');
+          loadAll();
+        } catch (err) { toast(err.message); }
+      });
+
+      $('pwForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('pwErr').classList.add('hidden');
+        $('pwOk').classList.add('hidden');
+        try {
+          await api('/api/admin/password', {
+            method: 'PUT',
+            body: JSON.stringify({ currentPassword: $('oldPw').value, newPassword: $('newPw').value }),
+          });
+          $('pwForm').reset();
+          $('pwOk').textContent = '密碼已更新！';
+          $('pwOk').classList.remove('hidden');
+        } catch (err) {
+          $('pwErr').textContent = err.message;
+          $('pwErr').classList.remove('hidden');
+        }
+      });
+
+      loadAll();
+    })();
+  </script>
+</body>
+</html>

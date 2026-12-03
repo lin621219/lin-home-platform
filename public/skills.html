@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI SKILL 技能分享區｜LIN HOME 分享平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./compass.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./api-config.js"></script>
+  <style>
+    body { background: var(--ivory); color: var(--navy); }
+    .sub-hero { padding: 48px 0 36px; border-bottom: 1px solid var(--line); background: var(--alabaster); }
+    .sub-hero-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .sub-hero-title { font-family: 'Noto Serif TC', serif; font-size: clamp(26px, 3.2vw, 36px); font-weight: 600; letter-spacing: 0.05em; margin: 8px 0 10px; }
+    .sub-hero-desc { font-size: 14.5px; color: var(--muted); max-width: 660px; }
+    .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 28px 0 24px; }
+    .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; padding-bottom: 64px; }
+    .skill-card { background: var(--alabaster); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-soft); transition: transform 0.25s ease, border-color 0.25s ease; }
+    .skill-card:hover { transform: translateY(-3px); border-color: var(--bronze); }
+    .skill-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .skill-cat { font-size: 12px; font-weight: 600; color: var(--bronze-dark); background: var(--bronze-soft); padding: 3px 10px; border-radius: 999px; }
+    .skill-size { font-size: 12px; color: var(--muted); }
+    .skill-title { font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 600; color: var(--navy); }
+    .skill-summary { font-size: 13.5px; color: var(--navy-soft); line-height: 1.65; }
+    .file-list { background: var(--ivory); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; display: flex; flex-direction: column; gap: 5px; }
+    .file-row { display: flex; justify-content: space-between; gap: 8px; color: var(--navy-soft); }
+    .file-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .skill-actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; padding-top: 6px; }
+    .btn-zip { flex: 1; background: var(--navy); color: #fff; border: 1px solid var(--navy); border-radius: 10px; height: 40px; padding: 0 14px; font-size: 13.5px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; transition: all 0.2s ease; }
+    .btn-zip:hover { background: var(--bronze-dark); border-color: var(--bronze-dark); }
+    .selected-files-list { margin-top: 10px; text-align: left; font-size: 12.5px; color: var(--navy-soft); display: flex; flex-direction: column; gap: 4px; }
+  </style>
+</head>
+<body>
+  <header class="compass-header">
+    <div class="wrap compass-header-inner">
+      <a href="./index.html" class="compass-logo">
+        <span class="compass-logo-mark">✦</span>
+        <div>
+          <div class="compass-logo-title">LIN HOME</div>
+          <div class="compass-logo-sub">AI SKILL 技能分享區</div>
+        </div>
+      </a>
+      <nav class="compass-nav">
+        <a href="./index.html">首頁</a>
+        <a href="./photo-prompts.html">AI照片風格提示詞庫</a>
+        <a href="./skills.html" class="active">AI SKILL 技能分享區</a>
+        <a href="./education.html">教育應用教材提示詞</a>
+        <a href="./other.html">其他應用類別分享</a>
+        <a href="./admin.html">系統管理區</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="sub-hero">
+    <div class="wrap sub-hero-inner">
+      <div>
+        <div class="section-label">02 / AI AGENT SKILLS · ZIP ARCHIVE</div>
+        <h1 class="sub-hero-title">AI SKILL 技能分享區</h1>
+        <p class="sub-hero-desc">上傳單一或多個技能檔案（如 SKILL.md、腳本、設定檔或既有 ZIP），系統會自動打包成標準 ZIP 檔供所有人一鍵下載套用。</p>
+      </div>
+      <button class="btn-compass" id="openUploadSkillBtn" style="cursor:pointer;">＋ 上傳分享 AI SKILL</button>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="search-wrap" style="max-width:400px;">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="search" id="skillSearch" class="search-input" placeholder="搜尋技能名稱、標籤、檔名..." />
+      </div>
+      <div id="skillCatPills" class="category-pills"></div>
+    </div>
+
+    <div class="skill-grid" id="skillGrid">
+      <div class="loading-state" style="grid-column:1/-1;">正在載入 AI SKILL 套件...</div>
+    </div>
+  </main>
+
+  <!-- Upload Skill Modal -->
+  <div class="modal-backdrop" id="skillModal" aria-hidden="true">
+    <div class="modal modal-form" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="skillModal" aria-label="關閉">✕</button>
+      <h2 class="modal-title serif">上傳 AI SKILL 技能檔案</h2>
+      <p class="modal-subtitle">可一次選取多個檔案（系統自動打包為 ZIP），或直接上傳 .zip 壓縮檔。</p>
+      <form id="skillForm" class="styled-form">
+        <div class="form-group">
+          <label>選擇技能檔案（可多選或上傳 ZIP） <span class="req">*</span></label>
+          <div class="upload-dropzone" id="skillDropzone">
+            <input type="file" id="skillFilesInput" multiple hidden />
+            <div class="upload-icon">📦</div>
+            <div class="upload-text">點擊選擇檔案，或將多個檔案拖曳到此處</div>
+            <div class="upload-hint">支援 .md / .txt / .json / .py / .js / .pdf / .zip 等，總大小上限 50MB</div>
+            <div class="selected-files-list hidden" id="selectedFilesList"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="skillTitle">技能名稱 <span class="req">*</span></label>
+            <input type="text" id="skillTitle" required placeholder="例如：簡報自動排版 Skill" maxlength="60" />
+          </div>
+          <div class="form-group">
+            <label for="skillCategory">分類</label>
+            <select id="skillCategory">
+              <option value="教學與研究">教學與研究</option>
+              <option value="程式與開發">程式與開發</option>
+              <option value="簡報與設計">簡報與設計</option>
+              <option value="辦公自動化">辦公自動化</option>
+              <option value="通用技能">通用技能</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="skillSummary">技能簡介</label>
+          <input type="text" id="skillSummary" placeholder="簡短說明這個 Skill 的用途與特色" maxlength="140" />
+        </div>
+
+        <div class="form-group">
+          <label for="skillPrompt">搭配觸發提示詞 / 使用說明（選填，提供一鍵複製）</label>
+          <textarea id="skillPrompt" rows="4" placeholder="例如：請套用此 Skill 幫我分析附件資料並產出報告..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="skillAuthor">分享者名稱</label>
+            <input type="text" id="skillAuthor" placeholder="例如：LIN HOME 創作者" maxlength="30" />
+          </div>
+          <div class="form-group">
+            <label for="skillTags">標籤（以逗號分隔）</label>
+            <input type="text" id="skillTags" placeholder="例如：SKILL.md, 自動化, 教學" />
+          </div>
+        </div>
+
+        <div class="form-error hidden" id="skillError"></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" data-close="skillModal">取消</button>
+          <button type="submit" class="btn btn-primary" id="skillSubmitBtn">打包並發布 ZIP</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Skill Detail Modal -->
+  <div class="modal-backdrop" id="skillDetailModal" aria-hidden="true">
+    <div class="modal modal-form" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="skillDetailModal" aria-label="關閉">✕</button>
+      <div id="skillDetailBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      let skills = [];
+      let selectedCat = 'all';
+      let query = '';
+      let stagedFiles = [];
+
+      const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      const fmtSize = (b) => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(1) + ' KB' : (b / 1048576).toFixed(2) + ' MB';
+
+      let tmr;
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(tmr);
+        tmr = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+      function openModal(id) { $(id).classList.add('open'); $(id).setAttribute('aria-hidden', 'false'); }
+      function closeModal(id) { $(id).classList.remove('open'); $(id).setAttribute('aria-hidden', 'true'); }
+
+      async function copyText(txt) {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(txt);
+        else {
+          const ta = document.createElement('textarea');
+          ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        }
+        toast('已複製提示詞內容！');
+      }
+
+      function renderCats() {
+        const cats = ['all', ...new Set(skills.map((s) => s.category || '通用技能'))];
+        $('skillCatPills').innerHTML = cats.map((c) => `
+          <button class="cat-pill ${selectedCat === c ? 'active' : ''}" data-cat="${esc(c)}">
+            ${c === 'all' ? '全部技能' : esc(c)}
+          </button>
+        `).join('');
+      }
+
+      function render() {
+        renderCats();
+        const q = query.trim().toLowerCase();
+        const list = skills.filter((s) => {
+          if (selectedCat !== 'all' && s.category !== selectedCat) return false;
+          if (!q) return true;
+          return s.title.toLowerCase().includes(q) || (s.summary || '').toLowerCase().includes(q) ||
+            (s.promptText || '').toLowerCase().includes(q) || (s.files || []).some((f) => f.name.toLowerCase().includes(q));
+        });
+
+        if (!list.length) {
+          $('skillGrid').innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="empty-state-icon">📦</div><h3>目前沒有符合的 AI SKILL 檔案</h3><p>點擊右上方「＋ 上傳分享 AI SKILL」來新增第一個技能套件！</p></div>`;
+          return;
+        }
+
+        $('skillGrid').innerHTML = list.map((s) => `
+          <article class="skill-card">
+            <div class="skill-top">
+              <span class="skill-cat">${esc(s.category)}</span>
+              <span class="skill-size">ZIP ${fmtSize(s.zipSize || 0)} · 已下載 ${s.downloads || 0} 次</span>
+            </div>
+            <h3 class="skill-title">${esc(s.title)}</h3>
+            <p class="skill-summary">${esc(s.summary)}</p>
+            <div class="file-list">
+              ${(s.files || []).slice(0, 4).map((f) => `<div class="file-row"><span>📄 ${esc(f.name)}</span><span>${fmtSize(f.size || 0)}</span></div>`).join('')}
+              ${(s.files || []).length > 4 ? `<div class="file-row"><span>… 還有 ${s.files.length - 4} 個檔案</span><span></span></div>` : ''}
+            </div>
+            <div class="skill-actions">
+              <a href="/api/skills/${encodeURIComponent(s.id)}/download" class="btn-zip" data-dl="${esc(s.id)}">⬇ 下載 ZIP 檔</a>
+              ${s.promptText ? `<button class="btn-detail-card" data-copy="${esc(s.id)}">📋 複製提示詞</button>` : ''}
+              <button class="btn-detail-card" data-detail="${esc(s.id)}">詳情</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      async function load() {
+        const res = await fetch('/api/skills');
+        const data = await res.json();
+        skills = data.skills || [];
+        render();
+      }
+
+      function handleFiles(fileList) {
+        stagedFiles = Array.from(fileList || []);
+        const listEl = $('selectedFilesList');
+        if (!stagedFiles.length) {
+          listEl.classList.add('hidden');
+          return;
+        }
+        listEl.classList.remove('hidden');
+        listEl.innerHTML = stagedFiles.map((f) => `<div>✓ ${esc(f.name)} (${fmtSize(f.size)})</div>`).join('');
+      }
+
+      function readFileAsBase64(file) {
+        return new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve({ name: file.name, dataBase64: r.result });
+          r.onerror = reject;
+          r.readAsDataURL(file);
+        });
+      }
+
+      document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => closeModal(b.dataset.close)));
+      document.querySelectorAll('.modal-backdrop').forEach((m) => m.addEventListener('click', (e) => { if (e.target === m) closeModal(m.id); }));
+
+      $('openUploadSkillBtn').addEventListener('click', () => {
+        $('skillForm').reset();
+        stagedFiles = [];
+        $('selectedFilesList').classList.add('hidden');
+        $('skillError').classList.add('hidden');
+        openModal('skillModal');
+      });
+
+      $('skillDropzone').addEventListener('click', () => $('skillFilesInput').click());
+      $('skillFilesInput').addEventListener('change', (e) => handleFiles(e.target.files));
+      $('skillDropzone').addEventListener('dragover', (e) => { e.preventDefault(); $('skillDropzone').classList.add('dragover'); });
+      $('skillDropzone').addEventListener('dragleave', () => $('skillDropzone').classList.remove('dragover'));
+      $('skillDropzone').addEventListener('drop', (e) => {
+        e.preventDefault(); $('skillDropzone').classList.remove('dragover');
+        handleFiles(e.dataTransfer.files);
+      });
+
+      $('skillSearch').addEventListener('input', (e) => { query = e.target.value; render(); });
+      $('skillCatPills').addEventListener('click', (e) => {
+        const b = e.target.closest('.cat-pill');
+        if (b) { selectedCat = b.dataset.cat; render(); }
+      });
+
+      $('skillGrid').addEventListener('click', (e) => {
+        const cp = e.target.closest('[data-copy]');
+        if (cp) {
+          const s = skills.find((x) => x.id === cp.dataset.copy);
+          if (s && s.promptText) copyText(s.promptText);
+          return;
+        }
+        const dt = e.target.closest('[data-detail]');
+        if (dt) {
+          const s = skills.find((x) => x.id === dt.dataset.detail);
+          if (!s) return;
+          $('skillDetailBody').innerHTML = `
+            <span class="skill-cat">${esc(s.category)}</span>
+            <h2 class="modal-title serif" style="margin-top:8px;">${esc(s.title)}</h2>
+            <p class="modal-subtitle">分享者：${esc(s.author)} · ZIP 大小 ${fmtSize(s.zipSize || 0)} · 已下載 ${s.downloads || 0} 次</p>
+            <p style="margin-bottom:14px;color:var(--navy-soft);font-size:14px;">${esc(s.summary)}</p>
+            <div style="font-weight:600;font-size:13px;margin-bottom:6px;">內含檔案清單：</div>
+            <div class="file-list" style="margin-bottom:16px;">
+              ${(s.files || []).map((f) => `<div class="file-row"><span>📄 ${esc(f.name)}</span><span>${fmtSize(f.size || 0)}</span></div>`).join('')}
+            </div>
+            ${s.promptText ? `
+              <div class="prompt-box-wrap" style="margin-bottom:16px;">
+                <div class="prompt-box-header">
+                  <span>搭配提示詞 / 使用說明</span>
+                  <button class="btn btn-primary btn-sm" id="detailSkillCopy">📋 複製提示詞</button>
+                </div>
+                <pre class="prompt-box-text">${esc(s.promptText)}</pre>
+              </div>
+            ` : ''}
+            <a href="/api/skills/${encodeURIComponent(s.id)}/download" class="btn-zip" style="width:100%;">⬇ 下載完整 ZIP 檔</a>
+          `;
+          const copyBtn = $('detailSkillCopy');
+          if (copyBtn) copyBtn.addEventListener('click', () => copyText(s.promptText));
+          openModal('skillDetailModal');
+        }
+        const dl = e.target.closest('[data-dl]');
+        if (dl) {
+          setTimeout(load, 800);
+        }
+      });
+
+      $('skillForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('skillError').classList.add('hidden');
+        if (!stagedFiles.length) {
+          $('skillError').textContent = '請至少選擇一個技能檔案或 ZIP 檔';
+          $('skillError').classList.remove('hidden');
+          return;
+        }
+        const btn = $('skillSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = '上傳打包中...';
+        try {
+          const filesPayload = await Promise.all(stagedFiles.map(readFileAsBase64));
+          const res = await fetch('/api/skills', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              title: $('skillTitle').value.trim(),
+              category: $('skillCategory').value,
+              summary: $('skillSummary').value.trim(),
+              promptText: $('skillPrompt').value.trim(),
+              author: $('skillAuthor').value.trim() || '社群分享',
+              tags: $('skillTags').value,
+              files: filesPayload,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || '上傳失敗');
+          skills.unshift(data.skill);
+          closeModal('skillModal');
+          render();
+          toast('AI SKILL 已自動打包為 ZIP 並發布！');
+        } catch (err) {
+          $('skillError').textContent = err.message;
+          $('skillError').classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '打包並發布 ZIP';
+        }
+      });
+
+      load();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI照片風格提示詞庫｜LIN HOME 分享平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./api-config.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" title="返回 LIN HOME 首頁">
+        <span class="brand-mark">✦</span>
+        <div class="brand-text">
+          <span class="brand-title">LIN HOME</span>
+          <span class="brand-sub">AI 照片風格提示詞庫</span>
+        </div>
+      </a>
+
+      <a href="./index.html" class="btn btn-outline btn-sm" style="flex-shrink:0;">← 返回首頁</a>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="搜尋風格名稱、關鍵字、標籤（如：黏土、Y2K、吉卜力）..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-primary" id="openAddModalBtn">
+          <span>＋</span> 新增提示詞風格
+        </button>
+        <button class="btn btn-outline" id="adminEntryBtn">
+          <span id="adminBtnIcon">🔐</span>
+          <span id="adminBtnLabel">管理者登入</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner (hero-pill removed as requested) -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <h1 class="hero-title">AI 照片風格提示詞庫，<br />依主題分類、一鍵複製馬上玩</h1>
+        <p class="hero-desc">
+          完整收錄 10 大主題分類：Q 版公仔、手機桌布與 Y2K 大頭貼、手繪插畫、上下對照海報、材質轉換、旅行紀念與現場合成等玩法。點選縮圖可查看完整提示詞，也歡迎自行上傳新增風格！
+        </p>
+        <div class="hero-steps">
+          <div class="step-chip"><strong>01</strong> 上傳清晰照片到 ChatGPT / AI</div>
+          <div class="step-chip"><strong>02</strong> 點擊下方一鍵複製提示詞</div>
+          <div class="step-chip"><strong>03</strong> 生成並微調專屬風格圖</div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num" id="statPrompts">0</div>
+          <div class="stat-label">收錄風格數</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statCategories">0</div>
+          <div class="stat-label">精選主題分類</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statCopies">0</div>
+          <div class="stat-label">累計複製次數</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Filter Bar -->
+  <nav class="category-bar" aria-label="提示詞分類">
+    <div class="container category-bar-inner">
+      <div class="category-pills" id="categoryPills"></div>
+      <div class="view-toggle" role="group" aria-label="檢視模式">
+        <button class="toggle-btn active" id="viewGroupedBtn" title="依分類區塊呈現">分類呈現</button>
+        <button class="toggle-btn" id="viewGridBtn" title="全部以網格呈現">全部網格</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Gallery -->
+  <main class="container main-content" id="galleryRoot">
+    <div class="loading-state">正在載入風格提示詞...</div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>LIN HOME 分享平台 · AI 照片風格提示詞庫</p>
+      <p class="footer-note">
+        部分範例圖片與提示詞引用自
+        <a href="https://www.bnext.com.tw/article/92869/chatgpt-image-prompts-photo-style" target="_blank" rel="noopener noreferrer">《數位時代 BusinessNext》↗</a>
+        （僅供學習與交流參考）
+      </p>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal modal-detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="modal-close" data-close="detailModal" aria-label="關閉">✕</button>
+      <div class="detail-layout">
+        <div class="detail-media">
+          <img id="detailImage" src="" alt="" referrerpolicy="no-referrer" />
+          <div class="detail-media-badges">
+            <span class="badge" id="detailCategoryBadge"></span>
+            <span class="badge badge-dark" id="detailRatioBadge"></span>
+          </div>
+          <div class="detail-media-credit hidden" id="detailMediaCredit"></div>
+        </div>
+        <div class="detail-info">
+          <div class="detail-meta-top">
+            <span class="meta-author" id="detailAuthor"></span>
+            <span class="meta-copies" id="detailCopies"></span>
+          </div>
+          <h2 id="detailTitle" class="detail-title"></h2>
+          <p id="detailSummary" class="detail-summary"></p>
+
+          <div class="detail-tags" id="detailTags"></div>
+
+          <div class="prompt-box-wrap">
+            <div class="prompt-box-header">
+              <span>完整提示詞內容（Prompt）</span>
+              <button class="btn btn-primary btn-sm" id="detailCopyBtn">📋 複製完整提示詞</button>
+            </div>
+            <pre class="prompt-box-text" id="detailPromptText"></pre>
+          </div>
+
+          <div class="tips-box" id="detailTipsBox">
+            <div class="tips-title">💡 使用小技巧</div>
+            <p id="detailTips"></p>
+          </div>
+
+          <div class="source-box hidden" id="detailSourceBox">
+            <div class="source-title">📚 來源與圖片引用標示</div>
+            <p id="detailSourceText"></p>
+            <a id="detailSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="source-link">前往原文段落查看 ↗</a>
+          </div>
+
+          <div class="detail-admin-bar hidden" id="detailAdminBar">
+            <button class="btn btn-outline btn-sm" id="detailEditBtn">✏️ 編輯此風格</button>
+            <button class="btn btn-danger btn-sm" id="detailDeleteBtn">🗑️ 刪除此風格</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Prompt Modal -->
+  <div class="modal-backdrop" id="promptFormModal" aria-hidden="true">
+    <div class="modal modal-form" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+      <button class="modal-close" data-close="promptFormModal" aria-label="關閉">✕</button>
+      <h2 id="formModalTitle" class="modal-title">新增提示詞風格</h2>
+      <p class="modal-subtitle" id="formModalSubtitle">上傳範例縮圖並填寫提示詞內容，立刻與大家分享你的創意風格。</p>
+
+      <form id="promptForm" class="styled-form">
+        <input type="hidden" id="editPromptId" value="" />
+
+        <div class="form-group">
+          <label for="imageFileInput">範例縮圖圖片 <span class="req">*</span></label>
+          <div class="upload-dropzone" id="uploadDropzone">
+            <input type="file" id="imageFileInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+            <div class="upload-placeholder" id="uploadPlaceholder">
+              <div class="upload-icon">🖼️</div>
+              <div class="upload-text">點擊選擇圖片，或將圖片拖曳到此處</div>
+              <div class="upload-hint">支援 PNG / JPG / WebP，檔案上限 15MB</div>
+            </div>
+            <div class="upload-preview hidden" id="uploadPreviewWrap">
+              <img id="uploadPreviewImg" src="" alt="預覽圖" />
+              <button type="button" class="btn btn-outline btn-sm change-img-btn" id="changeImageBtn">更換圖片</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputTitle">風格名稱 <span class="req">*</span></label>
+            <input type="text" id="inputTitle" required placeholder="例如：樂高積木人偶風" maxlength="60" />
+          </div>
+          <div class="form-group">
+            <label for="inputCategory">所屬分類 <span class="req">*</span></label>
+            <select id="inputCategory" required></select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputSummary">風格簡介</label>
+          <input type="text" id="inputSummary" placeholder="用一句話介紹這個風格的特色（未填將自動擷取提示詞）" maxlength="120" />
+        </div>
+
+        <div class="form-group">
+          <label for="inputPromptText">提示詞內容（Prompt） <span class="req">*</span></label>
+          <textarea id="inputPromptText" rows="5" required placeholder="請貼上完整的中文或英文 AI 繪圖提示詞..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputRatio">建議畫面比例</label>
+            <select id="inputRatio">
+              <option value="1:1">1:1（方形大頭貼 / 公仔）</option>
+              <option value="3:4" selected>3:4（人像寫真 / 封面）</option>
+              <option value="9:16">9:16（手機桌布 / 限時動態）</option>
+              <option value="16:9">16:9（電影寬螢幕 / 橫幅）</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inputAuthor">分享者名稱</label>
+            <input type="text" id="inputAuthor" placeholder="例如：社群創作者" maxlength="30" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputTags">標籤（以逗號分隔）</label>
+            <input type="text" id="inputTags" placeholder="例如：3D, 樂高, 公仔, 可愛" />
+          </div>
+          <div class="form-group">
+            <label for="inputTips">使用小技巧</label>
+            <input type="text" id="inputTips" placeholder="例如：建議上傳正面清晰半身照效果最佳" />
+          </div>
+        </div>
+
+        <div class="form-error hidden" id="promptFormError"></div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" data-close="promptFormModal">取消</button>
+          <button type="submit" class="btn btn-primary" id="promptSubmitBtn">儲存並發布風格</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="adminLoginModal" aria-hidden="true">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+      <button class="modal-close" data-close="adminLoginModal" aria-label="關閉">✕</button>
+      <div class="login-header">
+        <div class="login-icon">🔐</div>
+        <h2 id="adminLoginTitle" class="modal-title">管理者登入</h2>
+        <p class="modal-subtitle">登入後可編輯、刪除提示詞與管理網站分類</p>
+      </div>
+      <form id="adminLoginForm" class="styled-form">
+        <div class="form-group">
+          <label for="loginUsername">管理者帳號</label>
+          <input type="text" id="loginUsername" required placeholder="請輸入帳號" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">管理者密碼</label>
+          <input type="password" id="loginPassword" required placeholder="請輸入密碼" autocomplete="current-password" />
+        </div>
+        <div class="form-error hidden" id="loginError"></div>
+        <button type="submit" class="btn btn-primary btn-full">登入管理後台</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="modal-backdrop" id="adminPanelModal" aria-hidden="true">
+    <div class="modal modal-admin" role="dialog" aria-modal="true" aria-labelledby="adminPanelTitle">
+      <button class="modal-close" data-close="adminPanelModal" aria-label="關閉">✕</button>
+      <div class="admin-header">
+        <div>
+          <h2 id="adminPanelTitle" class="modal-title">🛠️ 管理者控制台</h2>
+          <p class="modal-subtitle">目前登入身分：<strong id="adminCurrentUser">admin</strong></p>
+        </div>
+        <div class="admin-header-btns">
+          <a href="./admin.html" class="btn btn-outline btn-sm">完整系統管理區 ↗</a>
+          <button class="btn btn-primary btn-sm" id="adminAddPromptBtn">＋ 新增風格</button>
+          <button class="btn btn-outline btn-sm" id="adminLogoutBtn">登出</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="prompts">提示詞管理</button>
+        <button class="admin-tab" data-tab="categories">分類管理</button>
+        <button class="admin-tab" data-tab="security">帳號安全</button>
+      </div>
+
+      <div class="admin-tab-pane active" id="tab-prompts">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>縮圖</th>
+                <th>風格名稱</th>
+                <th>分類</th>
+                <th>複製次數</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="adminPromptsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-tab-pane" id="tab-categories">
+        <form id="addCategoryForm" class="inline-cat-form">
+          <input type="text" id="newCatIcon" placeholder="圖示（如 🎬）" maxlength="4" style="width: 110px;" />
+          <input type="text" id="newCatName" required placeholder="新分類名稱（如：電影海報風）" />
+          <input type="text" id="newCatDesc" placeholder="簡短分類說明" />
+          <button type="submit" class="btn btn-primary btn-sm">新增分類</button>
+        </form>
+        <div class="admin-cat-list" id="adminCategoryList"></div>
+      </div>
+
+      <div class="admin-tab-pane" id="tab-security">
+        <form id="changePasswordForm" class="styled-form" style="max-width: 420px;">
+          <div class="form-group">
+            <label for="currentPassword">目前密碼</label>
+            <input type="password" id="currentPassword" required autocomplete="current-password" />
+          </div>
+          <div class="form-group">
+            <label for="newPassword">新密碼（至少 6 碼）</label>
+            <input type="password" id="newPassword" required minlength="6" autocomplete="new-password" />
+          </div>
+          <div class="form-error hidden" id="passwordError"></div>
+          <div class="form-success hidden" id="passwordSuccess"></div>
+          <button type="submit" class="btn btn-primary">更新管理者密碼</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

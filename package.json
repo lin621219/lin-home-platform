@@ -1,0 +1,9 @@
+{
+  "name": "prompt-gallery-web",
+  "version": "1.0.0",
+  "description": "AI 風格提示詞分享網站（含分類呈現、縮圖範例、一鍵複製、新增上傳與管理者後台）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

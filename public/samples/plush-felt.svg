@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="warm" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#warm)"/>
+  <circle cx="115" cy="115" r="70" fill="#ffffff" opacity="0.5"/>
+  <circle cx="495" cy="145" r="55" fill="#ffffff" opacity="0.45"/>
+  <!-- Wooden Table -->
+  <rect x="0" y="425" width="600" height="175" fill="#d6a77a"/>
+  <!-- Cute Wool Felt Doll -->
+  <g transform="translate(300 305)">
+    <ellipse cx="0" cy="136" rx="88" ry="22" fill="#a16207" opacity="0.22"/>
+    <!-- Body -->
+    <rect x="-72" y="18" width="144" height="118" rx="58" fill="#fb923c" stroke="#fed7aa" stroke-width="6" stroke-dasharray="4 3"/>
+    <!-- Arms -->
+    <ellipse cx="-80" cy="68" rx="22" ry="34" transform="rotate(18 -80 68)" fill="#fb923c"/>
+    <ellipse cx="80" cy="68" rx="22" ry="34" transform="rotate(-18 80 68)" fill="#fb923c"/>
+    <!-- Head -->
+    <circle cx="0" cy="-42" r="82" fill="#ffedd5" stroke="#fed7aa" stroke-width="6" stroke-dasharray="4 3"/>
+    <!-- Fluffy Hair -->
+    <path d="M-82 -52 C-82 -135, 82 -135, 82 -52 C62 -78, -62 -78, -82 -52 Z" fill="#78350f"/>
+    <!-- Bead Eyes & Blush -->
+    <circle cx="-28" cy="-35" r="9" fill="#1c1917"/>
+    <circle cx="-31" cy="-38" r="3" fill="#ffffff"/>
+    <circle cx="28" cy="-35" r="9" fill="#1c1917"/>
+    <circle cx="25" cy="-38" r="3" fill="#ffffff"/>
+    <ellipse cx="-48" cy="-18" rx="14" ry="8" fill="#fca5a5" opacity="0.7"/>
+    <ellipse cx="48" cy="-18" rx="14" ry="8" fill="#fca5a5" opacity="0.7"/>
+    <path d="M-12 -18 Q0 -6 12 -18" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <rect x="52" y="505" width="496" height="58" rx="18" fill="rgba(120,53,15,0.8)"/>
+  <text x="300" y="542" text-anchor="middle" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="24" font-weight="700">毛絨絨羊毛氈治癒娃娃</text>
+</svg>
