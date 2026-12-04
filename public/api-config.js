@@ -6,7 +6,7 @@
  *   全站立即切換為「Google 試算表 + Google 雲端硬碟」完整讀寫與上傳模式！
  *   範例：window.LIN_HOME_GAS_URL = 'https://script.google.com/macros/s/AKfycbxxxx/exec';
  */
-window.LIN_HOME_GAS_URL = '';
+window.LIN_HOME_GAS_URL = 'https://script.google.com/macros/s/AKfycbx7Be4xRXlCVQwALHBZsPJwceBmOrAIyuppDk57b-frm9y5Jy1Q2fXCRiU6GZSqRWXu/exec';
 
 (function () {
   const GAS_URL = (window.LIN_HOME_GAS_URL || '').trim();
