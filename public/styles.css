@@ -74,15 +74,41 @@ body {
 }
 
 .brand-mark {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary), #7c3aed);
-  color: #fff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #b4d0d9;
+  background: #fffdfd;
+  overflow: hidden;
   display: grid;
   place-items: center;
-  font-size: 18px;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+  box-shadow: 0 4px 14px rgba(47, 126, 163, 0.22);
+  animation: brandIpBob 3.4s ease-in-out infinite;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 16%;
+  transform: scale(1.22);
+  display: block;
+}
+
+.brand:hover .brand-mark {
+  border-color: #2f7ea3;
+  animation: brandIpHop 0.65s ease-in-out infinite;
+}
+
+@keyframes brandIpBob {
+  0%, 100% { transform: translateY(0px) rotate(-4deg); }
+  50% { transform: translateY(-4px) rotate(4deg); }
+}
+
+@keyframes brandIpHop {
+  0%, 100% { transform: translateY(0px) scale(1.08) rotate(-5deg); }
+  50% { transform: translateY(-7px) scale(1.14) rotate(5deg); }
 }
 
 .brand-text {
